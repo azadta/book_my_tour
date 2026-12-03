@@ -17,11 +17,11 @@ import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages.ts";
 import { FRONTEND_ROUTES } from "@/constants/frontEndRoutes.ts";
 import type { IOperator, OperatorFormType } from "@/interfaces/IOperator.ts";
 import { handleApiError } from "@/utils/axiosErrorHandler.ts";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary.ts";
 import { toast } from "react-toastify";
 import { ProfileForm } from "../../../components/forms/ProfileForm.tsx";
 import { useApi } from "../../../hooks/useApi.js";
 import type { RootState } from "../../../redux/store.ts";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3.ts";
 
 const getInitialFormData = (operator: IOperator | null) => {
   return {
@@ -107,7 +107,7 @@ const OperatorProfile = () => {
     setImageUploadig(true);
 
     try {
-      const [imageUrl] = await uploadImagesToS3([selectedFile], "avatars");
+      const [imageUrl] = await uploadImagesToCloudinary([selectedFile]);
       if (!imageUrl) return;
 
       await post(APP_ROUTES.OPERATORS.OPERATOR.UPDATE_IMAGE, {

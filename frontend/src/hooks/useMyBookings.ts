@@ -3,7 +3,7 @@ import { APP_ROUTES } from "@/constants/AppRoutes";
 import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages";
 import type { IPricing } from "@/interfaces/interfaces";
 import { handleApiError } from "@/utils/axiosErrorHandler";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { unFlattenObject } from "../../../backend/utils/unFlattenObject";
@@ -21,7 +21,7 @@ export interface PopulatedPackage {
   images?: string[];
   amount: number;
   startDate: string;
-  operatorId:string
+  operatorId: string;
 }
 
 export interface IBooking {
@@ -86,14 +86,14 @@ export const useMyBookings = (
     setActiveBookingForReview(null);
   };
   const createReview = async (data: Record<string, unknown>) => {
-    const packageId = activeBookingForReview?.packageId._id as string
+    const packageId = activeBookingForReview?.packageId._id as string;
     setSubmittingReview(true);
     try {
       const rawFiles = (data.images ?? []) as unknown[];
       const imageFiles = rawFiles.filter(
         (img): img is File => img instanceof File,
       );
-      const uploadedImageUrls = await uploadImagesToS3(imageFiles,'reviews');
+      const uploadedImageUrls = await uploadImagesToCloudinary(imageFiles);
 
       const updatedData = {
         ...unFlattenObject(data),

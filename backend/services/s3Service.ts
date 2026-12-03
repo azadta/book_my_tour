@@ -73,15 +73,12 @@ export class S3Service implements IS3Service {
     return `https://${this.bucket}.s3.${this.region}.amazonaws.com/${key}`;
   }
 
-  private extractKey(keyOrUrl: string): string {
+  private extractKey(keyOrUrl: string) {
     if (!keyOrUrl.startsWith("http")) {
       return keyOrUrl.replace(/^\/+/, "");
     }
-    try {
-      const parsed = new URL(keyOrUrl);
-      return parsed.pathname.replace(/^\/+/, "");
-    } catch (error) {
-      return "";
-    }
+
+    const parsed = new URL(keyOrUrl);
+    return parsed.pathname.replace(/^\/+/, "");
   }
 }

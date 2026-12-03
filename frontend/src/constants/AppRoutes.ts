@@ -6,7 +6,8 @@ export const APP_ROUTES = {
       BY_ORDER_ID: (orderId: string) => `/booking/${orderId}`,
       MY_BOOKINGS: "/booking",
       CANCEL: (bookingId: string) => `/booking/${bookingId}/cancel`,
-      BOOKING_DETAILS:(bookingId:string)=>`/booking/${bookingId}/booking-details`
+      BOOKING_DETAILS: (bookingId: string) =>
+        `/booking/${bookingId}/booking-details`,
     },
     OPERATOR: {
       LIST: "/booking/operator",
@@ -118,7 +119,8 @@ export const APP_ROUTES = {
     LOGOUT: "/admin/logout",
     UPDATE_IMAGE: "/admin/profile-image",
     UPDATE: (id: string) => `/admin/${id}`,
-    RESET_PASSWORD_AUTH:(id:string)=> `/admin/reset-password-authenticated/${id}`,
+    RESET_PASSWORD_AUTH: (id: string) =>
+      `/admin/reset-password-authenticated/${id}`,
   },
 
   COUPONS: {
@@ -197,27 +199,25 @@ export const APP_ROUTES = {
       LIST: "/subscription-plan/admin",
       UPDATE: (planId: string) => `/subscription-plan/admin/${planId}`,
       DELETE: (planId: string) => `/subscription-plan/admin/${planId}`,
-      DETAIL:(planId:string)=>`/subscription-plan/admin/${planId}`
+      DETAIL: (planId: string) => `/subscription-plan/admin/${planId}`,
     },
   },
-  SUBSCRIPTION:{
-    CREATE_ORDER:'/subscription/create-order',
-    PAYMENT_VERIFY:'/subscription/verify-payment'
+  SUBSCRIPTION: {
+    CREATE_ORDER: "/subscription/create-order",
+    PAYMENT_VERIFY: "/subscription/verify-payment",
   },
-  PAYOUT:{
-    LIST:'/payout',
-    CREATE_ORDER:'/payout/create-order',
-    VERIFY_PAYMENT:'/payout/verify-payment'
-
+  PAYOUT: {
+    LIST: "/payout",
+    CREATE_ORDER: "/payout/create-order",
+    VERIFY_PAYMENT: "/payout/verify-payment",
   },
   COMMON_AUTH: {
     REFRESH_TOKEN: "/auth/refresh",
-    
   },
   DASHBOARD: {
     ADMIN: {
-      SUMMARY:'/dashboard/admin/summary',
-      STATS: "/dashboard/admin"
+      SUMMARY: "/dashboard/admin/summary",
+      STATS: "/dashboard/admin",
     },
     OPERATOR: {
       STATS: "/dashboard",
@@ -226,5 +226,8 @@ export const APP_ROUTES = {
   EXTERNAL: {
     CLOUDINARY: (cloudName: string) =>
       `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+  },
+  IMAGE_UPLOADS: {
+    UPLOAD: "/upload/presign",
   },
 } as const;

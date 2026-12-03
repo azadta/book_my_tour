@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { axiosInstance } from "../api/axiosInstance";
 
 import type { FormPackage } from "@/interfaces/IPackage";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary";
 import type {
   IActivityDTO,
   IOptionalActivityDTO,
@@ -34,7 +34,7 @@ export const useOperatorEditPackage = () => {
       const existingImages = (data.images ?? []).filter(
         (img) => typeof img === "string",
       );
-      const uploadedImageUrls = await uploadImagesToS3(imageFiles, "packages");
+      const uploadedImageUrls = await uploadImagesToCloudinary(imageFiles);
 
       const uploadedItinerary = await Promise.all(
         data.itinerary.map(async (day: ItineraryDay) => {
@@ -43,18 +43,15 @@ export const useOperatorEditPackage = () => {
             (img) => typeof img === "string",
           );
 
-          const uploadedGalleryUrls = await uploadImagesToS3(
-            galleryFiles,
-            "packages",
-          );
+          const uploadedGalleryUrls =
+            await uploadImagesToCloudinary(galleryFiles);
 
           const processedActivities: IActivityDTO[] = await Promise.all(
             (day.activities ?? []).map(async (activity) => {
               if (activity.image instanceof File) {
-                const uploaded = await uploadImagesToS3(
-                  [activity.image],
-                  "packages",
-                );
+                const uploaded = await uploadImagesToCloudinary([
+                  activity.image,
+                ]);
                 return { ...activity, image: uploaded?.[0] || "" };
               }
               return { ...activity, image: activity.image };
@@ -64,10 +61,7 @@ export const useOperatorEditPackage = () => {
           const processedOptionals: IOptionalActivityDTO[] = await Promise.all(
             (day.optionalActivities ?? []).map(async (opt) => {
               if (opt.image instanceof File) {
-                const uploaded = await uploadImagesToS3(
-                  [opt.image],
-                  "packages",
-                );
+                const uploaded = await uploadImagesToCloudinary([opt.image]);
                 return { ...opt, image: uploaded?.[0] || "" };
               }
               return { ...opt, image: opt.image };

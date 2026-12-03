@@ -16,12 +16,12 @@ import { APP_ROUTES } from "@/constants/AppRoutes.js";
 import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages.js";
 import { FRONTEND_ROUTES } from "@/constants/frontEndRoutes.js";
 import { handleApiError } from "@/utils/axiosErrorHandler.js";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary.js";
 import { toast } from "react-toastify";
 import { ProfileForm } from "../../../components/forms/ProfileForm.js";
 import { useApi } from "../../../hooks/useApi.js";
 import type { IAdmin } from "../../../redux/admin/adminSlice.js";
 import type { RootState } from "../../../redux/store.js";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3.js";
 
 interface FormDataType {
   [key: string]: unknown;
@@ -83,7 +83,7 @@ const AdminProfile = () => {
     setImageUploading(true);
 
     try {
-      const [imageUrl] = await uploadImagesToS3([selectedFile], "avatars");
+      const [imageUrl] = await uploadImagesToCloudinary([selectedFile]);
       if (!imageUrl) return;
       await post(APP_ROUTES.ADMINS.UPDATE_IMAGE, { image: imageUrl });
       dispatch(updateAdminSuccess({ ...currentAdmin!, image: imageUrl }));

@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { axiosInstance } from "../api/axiosInstance";
-import { toast } from "react-toastify";
-import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages";
 import { APP_ROUTES } from "@/constants/AppRoutes";
-import { handleApiError } from "@/utils/axiosErrorHandler";
+import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages";
 import type { BaseFormData } from "@/interfaces/interfaces";
-import { uploadImagesToS3 } from "../utils/uploadImagesToS3";
+import { handleApiError } from "@/utils/axiosErrorHandler";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import { axiosInstance } from "../api/axiosInstance";
 
 export interface CreateDestinationFormData extends BaseFormData {
   name: string;
@@ -33,7 +33,7 @@ export const useCreateDestination = (onSuccess?: () => void) => {
       let uploadedImages: string[] = [];
       if (formData.images && formData.images.length > 0) {
         const files = Array.from(formData.images);
-        uploadedImages = await uploadImagesToS3(files, "destinations");
+        uploadedImages = await uploadImagesToCloudinary(files);
       }
       const payload: DestinationPayload = {
         name: formData.name.trim(),

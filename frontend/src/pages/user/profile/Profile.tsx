@@ -5,6 +5,7 @@ import type { IUser } from "@/interfaces/IUser";
 import { setActiveChat, setChats, setMessages } from "@/redux/chatSlice";
 import { disconnectSocket } from "@/socket/socket";
 import { handleApiError } from "@/utils/axiosErrorHandler";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary";
 import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -25,8 +26,6 @@ import {
   updateUserStart,
   updateUserSuccess,
 } from "../../../redux/user/userSlice";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3";
-
 
 interface FormDataType {
   [key: string]: unknown;
@@ -98,7 +97,7 @@ const Profile = () => {
     setImageUploading(true);
 
     try {
-      const [imageUrl] = await uploadImagesToS3([selectedFile], "avatars");
+      const [imageUrl] = await uploadImagesToCloudinary([selectedFile]);
       if (!imageUrl) return;
 
       await post(APP_ROUTES.USERS.USER.UPDATE_IMAGE, {

@@ -1,3 +1,5 @@
+import { axiosInstance } from "@/api/axiosInstance";
+import { APP_ROUTES } from "@/constants/AppRoutes";
 import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages";
 import axios from "axios";
 
@@ -19,29 +21,25 @@ export const uploadImagesToS3 = async (
     | "reviews" = "images",
 ): Promise<string[]> => {
   const urls: string[] = [];
-  try {
-    for (const file of files) {
-      const { data } = await axios.post<PresignResponse>(
-        "http://localhost:4000/api/upload/presign",
-        {
-          fileName: file.name,
-          fileType: file.type,
-          folder,
-        },
-        { withCredentials: true },
-      );
-      const uploadUrl = data.result.uploadUrl;
-      const fileUrl = data.result.fileUrl;
-      if (!uploadUrl || !fileUrl) {
-        throw new Error(FEEDBACK_MESSAGES.UPLOAD.ERROR.MISSING_PRESIGNED_URL);
-      }
-      await axios.put(uploadUrl, file, {
-        headers: { ContentType: file.type },
-      });
-      urls.push(fileUrl);
+
+  for (const file of files) {
+    const { data } = await axiosInstance.post<PresignResponse>(
+      APP_ROUTES.IMAGE_UPLOADS.UPLOAD,
+      {
+        fileName: file.name,
+        fileType: file.type,
+        folder,
+      },
+    );
+    const uploadUrl = data.result.uploadUrl;
+    const fileUrl = data.result.fileUrl;
+    if (!uploadUrl || !fileUrl) {
+      throw new Error(FEEDBACK_MESSAGES.UPLOAD.ERROR.MISSING_PRESIGNED_URL);
     }
-    return urls;
-  } catch (error) {
-    throw error;
+    await axios.put(uploadUrl, file, {
+      headers: { ContentType: file.type },
+    });
+    urls.push(fileUrl);
   }
+  return urls;
 };

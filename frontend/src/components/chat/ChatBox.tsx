@@ -2,7 +2,7 @@ import { FEEDBACK_MESSAGES } from "@/constants/feedbackMessages";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import type { IChat, IMessage } from "@/interfaces/IChat";
 import { getSocket } from "@/socket/socket";
-import { uploadImagesToS3 } from "@/utils/uploadImagesToS3";
+import { uploadImagesToCloudinary } from "@/utils/uploadImagesToCloudinary";
 import { Image } from "lucide-react";
 import { useRef, useState } from "react";
 import MessageStatusIcon from "./MessageStatusIcon";
@@ -74,7 +74,7 @@ const ChatBox = ({
       setIsUploading(true);
       let imageUrl = "";
       if (imageFile) {
-        const urls = await uploadImagesToS3([imageFile], "chats");
+        const urls = await uploadImagesToCloudinary([imageFile]);
         if (urls && urls.length > 0) {
           imageUrl = urls[0];
         }
